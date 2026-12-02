@@ -181,3 +181,46 @@ The plan's reading rule ("ranges overlap") was too loose for measurements made o
 **Independent check.** A separate AI model (GPT-6.1 Sol, highest reasoning setting) recomputed all 146 numbers of this check and they agree. Its points on the reading, the direction counts and the accuracy label are included above.
 
 Files: `Same-day repeat check plan.md`, `Same-day repeat check results.json`; scripts `same_day_repeat_analysis.py` and `same_day_repeat_addendum.py` (the second added after the review).
+
+## 10. Where the changed answers sit (2 December 2026)
+
+A reader of the published write-up asked whether the answers that changed in the same-day repeat (section 9) were close calls near the 0.5 line, or whether a model also swings between confident answers. Section 9 did not look at this. This section does, from the two saved passes of 28 November. No new request was sent.
+
+**Definitions.** Both general models were asked for a probability. An answer counts as changed when both passes gave a valid probability and it crossed 0.5. An answer is called confident when the stated probability is 0.2 or lower, or 0.8 or higher. These cut-offs were chosen after the results had been seen. Ranges resample whole reviews, as elsewhere; they describe this pair of passes, not future runs.
+
+| | GPT-6 Luna | Claude Haiku 5.5 |
+|---|---|---|
+| Changed answers with a valid probability in both passes | 88 of 1208 | 54 of 1210 |
+| Both probabilities within 0.10 of the line | 0 | 13 (24%) |
+| Both probabilities within 0.20 of the line | 3 (3%) | 27 (50%; 33% to 66%) |
+| At least one confident pass | 73 (83%; 74% to 91%) | 25 (46%; 31% to 63%) |
+| Confident in both passes, in opposite directions | 39 (44%) | 10 (19%) |
+| Median change in probability | 0.675 | 0.325 |
+| Largest change in probability | 0.98 | 0.75 |
+
+Seen from the first answer:
+
+| | GPT-6 Luna | Claude Haiku 5.5 |
+|---|---|---|
+| First answer confident | 1080 of 1208 (89.4%) | 985 of 1210 (81.4%) |
+| Changed on the repeat, when the first answer was confident | 55 of 1080 = 5.1% (3.7% to 6.6%) | 15 of 985 = 1.5% (0.7% to 2.4%) |
+| Changed on the repeat, when it was not | 33 of 128 = 25.8% | 39 of 225 = 17.3% |
+
+**The cut-offs matter.** Most stated probabilities are round numbers: 186 of Claude Haiku's first answers and 15 of GPT-6 Luna's were exactly 0.2 or 0.8. The same figures under two other definitions of confident:
+
+| Confident means | | GPT-6 Luna | Claude Haiku 5.5 |
+|---|---|---|---|
+| Below 0.2 or above 0.8 | First answers that qualify | 1065 of 1208 = 88.2% | 799 of 1210 = 66.0% |
+| | Changed on the repeat | 53 of 1065 = 5.0% | 8 of 799 = 1.0% |
+| | Changes between two confident passes | 34 | 2 |
+| 0.1 or lower, or 0.9 or higher | First answers that qualify | 915 of 1208 = 75.7% | 475 of 1210 = 39.3% |
+| | Changed on the repeat | 29 of 915 = 3.2% | 4 of 475 = 0.8% |
+| | Changes between two confident passes | 13 | 0 |
+
+**Reading.** Most of GPT-6 Luna's changed answers had at least one confident pass, and almost none were two close calls. Claude Haiku's were more often close calls. For both models a confident first answer changed less often than an unsure one. In this repeat Claude Haiku's confident answers changed less often than GPT-6 Luna's, under each of the three definitions. Whether stated confidence is useful in practice would need further testing: repeats on other days, cut-offs fixed beforehand, and a check of the probabilities against the labels.
+
+**Limits.** Decided after the results were known, in answer to a reader. One pair of passes on one day. These are probabilities the models were asked to state, not internal scores. "Changed" refers to the yes-or-no answer; the stated probability itself often differs slightly between passes without crossing the line. Nothing here says which of two differing answers was right. Section 9's count of changed answers on all papers (90 for GPT-6 Luna) includes two papers with an invalid answer in one pass; those have no pair of probabilities and are left out here.
+
+**Independent check.** A separate AI model (GPT-6.1 Sol, highest reasoning setting) recomputed every count, share and range of this analysis with its own code and they agree, including the figures under the other cut-offs. Its points on the wording are included above.
+
+Files: script `same_day_flip_confidence.py`, results `same-day-flip-confidence.json`.

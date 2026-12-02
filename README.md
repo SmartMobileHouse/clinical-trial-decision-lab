@@ -25,7 +25,7 @@
 
 ## Results
 
-Report v1.1 (locked run of 25 November 2026; version 1.1 adds the repeat check of 28 November). Full write-up with charts and ranges: [Where AI Decision Models Earn Their Place in Clinical-Trial Evidence Work, and Where They Do Not](https://smartmobilehouse.com/research/clinical-trial-decision-lab/).
+Report v1.2 (locked run of 25 November 2026; version 1.1 adds the repeat check of 28 November; version 1.2 adds where the changed answers sit). Full write-up with charts and ranges: [Where AI Decision Models Earn Their Place in Clinical-Trial Evidence Work, and Where They Do Not](https://smartmobilehouse.com/research/clinical-trial-decision-lab/).
 
 **The task.** A systematic review considered a paper. Given the review's title and the paper's title and abstract, did the review include the paper or exclude it?
 
@@ -44,6 +44,7 @@ Report v1.1 (locked run of 25 November 2026; version 1.1 adds the repeat check o
 - **No clear advantage over XGBoost.** Decider minus XGBoost was +0.48 points (range −3.17 to +4.27). It did beat logistic regression.
 - **A cleaning error, found and rerun.** After the run we found that our text cleaning had deleted passages from 325 of the 1,210 abstracts. In a rerun with the passages restored, the outcome of every question was unchanged: Decider minus GPT-6 Luna was −0.80 points (range −3.64 to +2.02). The table above shows the locked run; the rerun is an after-the-fact check.
 - **The two general LLMs changed some answers when asked again.** Sent the same frozen request twice within the hour, GPT-6 Luna changed 7.4% of its include-or-exclude answers and Claude Haiku 5.5 changed 4.5%, with reasoning off. The decision models changed 0 to 0.7%. Repeatable is not the same as right: all sit near 61%. This check was made after the fact, and it cannot say why the answers change.
+- **A confident answer is not always a stable one.** Both general LLMs were asked for a probability. When GPT-6 Luna's first answer was confident (0.2 or lower, or 0.8 or higher), its yes-or-no answer still changed on the repeat in 5.1% of papers; for Claude Haiku 5.5 the figure is 1.5%. Of GPT-6 Luna's 88 changed answers, 73 had at least one confident pass; half of Claude Haiku's 54 had both probabilities within 0.2 of the 0.5 line. One pair of passes, cut-offs chosen afterwards; added in report version 1.2 after a reader's question.
 - **Not reliable enough to act alone.** A rule that acted only on Decider's most confident answers was right on 65 of 91 automatic exclusions and 151 of 201 automatic inclusions.
 
 The decision models and general LLMs had no training on this task; the classifiers learned from labelled papers from other reviews. The sample is balanced and uses open-licence abstracts only, so these are not figures for a real screening workload. See [Notes & limitations](#notes--limitations).
@@ -186,7 +187,7 @@ Run `make check` before every push. Tests can never reach the network; tests tha
 
 If you use this benchmark or its results, please cite the report:
 
-> Pietruszewski, J. (2026). *Clinical Trial Decision Lab: Where AI Decision Models Earn Their Place in Clinical-Trial Evidence Work, and Where They Do Not* (report version 1.1). Smart Mobile House. https://smartmobilehouse.com/research/clinical-trial-decision-lab/
+> Pietruszewski, J. (2026). *Clinical Trial Decision Lab: Where AI Decision Models Earn Their Place in Clinical-Trial Evidence Work, and Where They Do Not* (report version 1.2). Smart Mobile House. https://smartmobilehouse.com/research/clinical-trial-decision-lab/
 
 The report is archived on Zenodo: [doi:10.5281/zenodo.24631268](https://doi.org/10.5281/zenodo.24631268) (all versions).
 
@@ -199,7 +200,7 @@ The code is archived on Zenodo: [doi:10.5281/zenodo.24562228](https://doi.org/10
   institution = {Smart Mobile House},
   year        = {2026},
   type        = {Report},
-  number      = {version 1.1},
+  number      = {version 1.2},
   doi         = {10.5281/zenodo.24631268},
   url         = {https://smartmobilehouse.com/research/clinical-trial-decision-lab/}
 }

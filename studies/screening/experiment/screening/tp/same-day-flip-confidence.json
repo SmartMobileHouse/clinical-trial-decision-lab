@@ -1,0 +1,265 @@
+{
+ "papers": 1210,
+ "definition": {
+  "flip": "both passes valid and the probability crosses 0.5",
+  "confident": "probability <= 0.2 or >= 0.8"
+ },
+ "models": {
+  "gpt": {
+   "valid_pairs": 1208,
+   "flips": 88,
+   "flips_both_within_0.10_of_boundary": {
+    "count": 0,
+    "of": 88,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "flips_both_within_0.20_of_boundary": {
+    "count": 3,
+    "of": 88,
+    "share": 0.03409090909090909,
+    "low": 0.0,
+    "high": 0.07608695652173914
+   },
+   "flips_with_a_confident_pass": {
+    "count": 73,
+    "of": 88,
+    "share": 0.8295454545454546,
+    "low": 0.7387387387387387,
+    "high": 0.9148936170212766
+   },
+   "flips_between_two_confident_passes": {
+    "count": 39,
+    "of": 88,
+    "share": 0.4431818181818182,
+    "low": 0.3258426966292135,
+    "high": 0.5632183908045977
+   },
+   "swing_median": 0.675,
+   "swing_max": 0.98,
+   "first_pass_confident": {
+    "count": 1080,
+    "of": 1208,
+    "share": 0.8940397350993378,
+    "low": 0.8699254349627175,
+    "high": 0.9170194750211685
+   },
+   "flip_rate_when_first_pass_confident": {
+    "count": 55,
+    "of": 1080,
+    "share": 0.05092592592592592,
+    "low": 0.03746654772524532,
+    "high": 0.06563706563706563
+   },
+   "flip_rate_when_first_pass_not_confident": {
+    "count": 33,
+    "of": 128,
+    "share": 0.2578125,
+    "low": 0.183206106870229,
+    "high": 0.34328358208955223
+   },
+   "by_first_pass_probability": {
+    "0.0-0.2": {
+     "flips": 21,
+     "papers": 514
+    },
+    "0.2-0.4": {
+     "flips": 15,
+     "papers": 65
+    },
+    "0.4-0.6": {
+     "flips": 5,
+     "papers": 15
+    },
+    "0.6-0.8": {
+     "flips": 13,
+     "papers": 48
+    },
+    "0.8-1.0": {
+     "flips": 34,
+     "papers": 566
+    }
+   },
+   "first_pass_exactly_0.2_or_0.8": 15,
+   "other_cutoffs": {
+    "below_0.2_or_above_0.8": {
+     "first_pass_confident": {
+      "count": 1065,
+      "of": 1208,
+      "share": 0.8816225165562914,
+      "low": 0.8567774936061381,
+      "high": 0.9050791007493755
+     },
+     "flip_rate_when_first_pass_confident": {
+      "count": 53,
+      "of": 1065,
+      "share": 0.04976525821596244,
+      "low": 0.036786060019361085,
+      "high": 0.06420233463035019
+     },
+     "flip_rate_when_first_pass_not_confident": {
+      "count": 35,
+      "of": 143,
+      "share": 0.24475524475524477,
+      "low": 0.17682926829268292,
+      "high": 0.32075471698113206
+     },
+     "flips_between_two_confident_passes": 34
+    },
+    "0.1_or_lower_or_0.9_or_higher": {
+     "first_pass_confident": {
+      "count": 915,
+      "of": 1208,
+      "share": 0.7574503311258278,
+      "low": 0.7197758206565252,
+      "high": 0.7933817594834544
+     },
+     "flip_rate_when_first_pass_confident": {
+      "count": 29,
+      "of": 915,
+      "share": 0.03169398907103825,
+      "low": 0.02176278563656148,
+      "high": 0.042600896860986545
+     },
+     "flip_rate_when_first_pass_not_confident": {
+      "count": 59,
+      "of": 293,
+      "share": 0.20136518771331058,
+      "low": 0.15328467153284672,
+      "high": 0.25483870967741934
+     },
+     "flips_between_two_confident_passes": 13
+    }
+   }
+  },
+  "haiku": {
+   "valid_pairs": 1210,
+   "flips": 54,
+   "flips_both_within_0.10_of_boundary": {
+    "count": 13,
+    "of": 54,
+    "share": 0.24074074074074073,
+    "low": 0.125,
+    "high": 0.36
+   },
+   "flips_both_within_0.20_of_boundary": {
+    "count": 27,
+    "of": 54,
+    "share": 0.5,
+    "low": 0.3333333333333333,
+    "high": 0.6551724137931034
+   },
+   "flips_with_a_confident_pass": {
+    "count": 25,
+    "of": 54,
+    "share": 0.46296296296296297,
+    "low": 0.3050847457627119,
+    "high": 0.6341463414634146
+   },
+   "flips_between_two_confident_passes": {
+    "count": 10,
+    "of": 54,
+    "share": 0.18518518518518517,
+    "low": 0.0851063829787234,
+    "high": 0.30434782608695654
+   },
+   "swing_median": 0.32499999999999996,
+   "swing_max": 0.75,
+   "first_pass_confident": {
+    "count": 985,
+    "of": 1210,
+    "share": 0.8140495867768595,
+    "low": 0.7880258899676376,
+    "high": 0.8390243902439024
+   },
+   "flip_rate_when_first_pass_confident": {
+    "count": 15,
+    "of": 985,
+    "share": 0.015228426395939087,
+    "low": 0.007194244604316547,
+    "high": 0.024489795918367346
+   },
+   "flip_rate_when_first_pass_not_confident": {
+    "count": 39,
+    "of": 225,
+    "share": 0.17333333333333334,
+    "low": 0.12552301255230125,
+    "high": 0.22119815668202766
+   },
+   "by_first_pass_probability": {
+    "0.0-0.2": {
+     "flips": 10,
+     "papers": 481
+    },
+    "0.2-0.4": {
+     "flips": 10,
+     "papers": 116
+    },
+    "0.4-0.6": {
+     "flips": 28,
+     "papers": 103
+    },
+    "0.6-0.8": {
+     "flips": 1,
+     "papers": 6
+    },
+    "0.8-1.0": {
+     "flips": 5,
+     "papers": 504
+    }
+   },
+   "first_pass_exactly_0.2_or_0.8": 186,
+   "other_cutoffs": {
+    "below_0.2_or_above_0.8": {
+     "first_pass_confident": {
+      "count": 799,
+      "of": 1210,
+      "share": 0.6603305785123967,
+      "low": 0.6282679738562091,
+      "high": 0.6928327645051194
+     },
+     "flip_rate_when_first_pass_confident": {
+      "count": 8,
+      "of": 799,
+      "share": 0.010012515644555695,
+      "low": 0.003667481662591687,
+      "high": 0.018072289156626505
+     },
+     "flip_rate_when_first_pass_not_confident": {
+      "count": 46,
+      "of": 411,
+      "share": 0.11192214111922141,
+      "low": 0.08130081300813008,
+      "high": 0.14385150812064965
+     },
+     "flips_between_two_confident_passes": 2
+    },
+    "0.1_or_lower_or_0.9_or_higher": {
+     "first_pass_confident": {
+      "count": 475,
+      "of": 1210,
+      "share": 0.3925619834710744,
+      "low": 0.35384615384615387,
+      "high": 0.4318181818181818
+     },
+     "flip_rate_when_first_pass_confident": {
+      "count": 4,
+      "of": 475,
+      "share": 0.008421052631578947,
+      "low": 0.00202020202020202,
+      "high": 0.016877637130801686
+     },
+     "flip_rate_when_first_pass_not_confident": {
+      "count": 50,
+      "of": 735,
+      "share": 0.06802721088435375,
+      "low": 0.04904632152588556,
+      "high": 0.08798882681564246
+     },
+     "flips_between_two_confident_passes": 0
+    }
+   }
+  }
+ }
+}
